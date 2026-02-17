@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
+import '../widgets/master/academic_year_widget.dart';
 import '../widgets/master/master_classes_widget.dart';
 import '../widgets/master/master_subjects_widget.dart';
 
@@ -9,7 +10,7 @@ class MasterManagementScreen extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tabController = useTabController(initialLength: 2);
+    final tabController = useTabController(initialLength: 3);
 
     return Column(
       children: [
@@ -17,6 +18,7 @@ class MasterManagementScreen extends HookWidget {
           controller: tabController,
           padding: const EdgeInsets.symmetric(horizontal: 16),
           tabs: const [
+            Tab(text: "Academic Year"),
             Tab(text: "Classes"),
             Tab(text: "Subjects"),
           ],
@@ -24,7 +26,11 @@ class MasterManagementScreen extends HookWidget {
         Expanded(
           child: TabBarView(
             controller: tabController,
-            children: [MasterClassesWidget(), MasterSubjectsWidget()],
+            children: const [
+              AcademicYearWidget(),
+              MasterClassesWidget(),
+              MasterSubjectsWidget(),
+            ],
           ),
         ),
       ],

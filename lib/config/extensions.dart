@@ -6,7 +6,6 @@ import 'package:intl/intl.dart';
 
 import '../providers/global_provider.dart';
 import '../widgets/generic/snackbar_widget.dart';
-import 'constants.dart';
 import 'enums.dart';
 
 extension LightColorExtension on Color {
@@ -136,7 +135,6 @@ extension ScreenTypeExtension on BuildContext {
     showModalBottomSheet<T>(
       context: this,
       isScrollControlled: isScrollControlled,
-      backgroundColor: const Color(0xFFF5F5F5),
       builder: (context) => Padding(
         padding: EdgeInsets.only(
           top: 24,
@@ -155,14 +153,12 @@ extension ScreenTypeExtension on BuildContext {
       barrierDismissible: true,
       transitionDuration: const Duration(milliseconds: 500),
       barrierLabel: MaterialLocalizations.of(this).dialogLabel,
-      barrierColor: Colors.black.withAlpha(127),
       pageBuilder: (context, _, _) => Column(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.start,
         children: <Widget>[
           Container(
             decoration: const BoxDecoration(
-              color: Colors.white,
               borderRadius: BorderRadius.vertical(bottom: Radius.circular(16)),
             ),
             clipBehavior: Clip.antiAlias,
@@ -188,7 +184,7 @@ extension ScreenTypeExtension on BuildContext {
   }) => FloatingActionButton(
     tooltip: tooltip,
     onPressed: onPressed,
-    child: Icon(icon, color: Colors.white, size: 30),
+    child: Icon(icon, size: 30),
   );
 
   /// Returns the widget so you can place it anywhere in the UI.
@@ -221,10 +217,7 @@ extension ScreenTypeExtension on BuildContext {
                 height: menuItemHeight,
                 child: Text(
                   e.value,
-                  style: text.labelSmall?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: ColorConstants.textColor,
-                  ),
+                  style: text.labelSmall?.copyWith(fontWeight: FontWeight.w600),
                 ),
               ),
             )

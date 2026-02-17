@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../config/extensions.dart';
 import '../providers/school_provider.dart';
-import '../widgets/generic/submit_button.dart';
+import '../widgets/inputs/text_input_widget.dart';
 
 class SchoolRegistrationScreen extends HookConsumerWidget {
   const SchoolRegistrationScreen({super.key});
@@ -21,13 +22,24 @@ class SchoolRegistrationScreen extends HookConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               const Text("Register School"),
-              TextField(controller: nameController),
-              SubmitButton(
-                title: "Create",
+              TextInputWidget(
+                controller: nameController,
+                labelText: 'School Name',
+              ),
+              TextButton(
+                child: const Text("Create"),
                 onPressed: () async {
-                  final repo = ref.read(schoolRepositoryProvider);
-                  await repo.createSchool(name: nameController.text);
-                  ref.invalidate(schoolProvider);
+                  try {
+                    final repo = ref.read(schoolRepositoryProvider);
+                    await repo.createSchoolWithDefaults(
+                      schoolName: nameController.text,
+                    );
+                    context.showSnackbar("School created successfully.");
+
+                    ref.invalidate(schoolProvider);
+                  } catch (e) {
+                    context.showSnackbar(e.toString(), type: -1);
+                  }
                 },
               ),
             ],

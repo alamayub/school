@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import 'config/themes.dart';
 import 'providers/school_provider.dart';
 import 'screens/root_screen.dart';
 import 'screens/school_registration.dart';
@@ -20,6 +21,9 @@ class MyApp extends HookConsumerWidget {
 
     return MaterialApp(
       title: 'School App',
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.light,
       debugShowCheckedModeBanner: false,
       home: schoolAsync.when(
         loading: () => const Scaffold(body: Loader()),

@@ -28,4 +28,96 @@ class SchoolRepository {
           ),
         );
   }
+
+  Future<void> createSchoolWithDefaults({required String schoolName}) async {
+    await db.transaction(() async {
+      /// 1️⃣ Create School
+      await db
+          .into(db.schools)
+          .insert(SchoolsCompanion.insert(name: schoolName.trim()));
+
+      /// 2️⃣ Generate Academic Year Automatically
+      final academicYear = generateAcademicYear();
+
+      /// 3️⃣ Deactivate previous academic years
+      await (db.update(db.academicYears)
+            ..where((tbl) => tbl.isActive.equals(true)))
+          .write(const AcademicYearsCompanion(isActive: Value(false)));
+
+      /// 4️⃣ Insert Academic Year
+      await db
+          .into(db.academicYears)
+          .insert(
+            AcademicYearsCompanion.insert(
+              name: academicYear.name,
+              startDate: academicYear.startDate,
+              endDate: academicYear.endDate,
+              isActive: const Value(true),
+            ),
+          );
+
+      /// 5️⃣ Seed Classes 1–10
+      final classList = List.generate(10, (index) => "${index + 1}");
+
+      await db.batch((batch) {
+        batch.insertAll(
+          db.masterClasses,
+          classList
+              .map((name) => MasterClassesCompanion.insert(name: name))
+              .toList(),
+          mode: InsertMode.insertOrIgnore,
+        );
+      });
+
+      /// 6️⃣ Seed Subjects
+      final subjects = [
+        "Mathematics",
+        "English",
+        "Science",
+        "Computer",
+        "Hindi",
+      ];
+
+      await db.batch((batch) {
+        batch.insertAll(
+          db.masterSubjects,
+          subjects
+              .map((name) => MasterSubjectsCompanion.insert(name: name))
+              .toList(),
+          mode: InsertMode.insertOrIgnore,
+        );
+      });
+    });
+  }
+}
+
+({String name, DateTime startDate, DateTime endDate}) generateAcademicYear() {
+  final now = DateTime.now();
+
+  final currentYear = now.year;
+
+  /// Academic year starts in March
+  const startMonth = 3;
+
+  late int startYear;
+  late int endYear;
+
+  if (now.month >= startMonth) {
+    // Example: April 2026 → 2026-2027
+    startYear = currentYear;
+    endYear = currentYear + 1;
+  } else {
+    // Example: Jan 2026 → 2025-2026
+    startYear = currentYear - 1;
+    endYear = currentYear;
+  }
+
+  final startDate = DateTime(startYear, startMonth, 1);
+  final endDate = DateTime(
+    endYear,
+    startMonth,
+    1,
+  ).subtract(const Duration(days: 1));
+
+  return (name: "$startYear-$endYear", startDate: startDate, endDate: endDate);
 }
