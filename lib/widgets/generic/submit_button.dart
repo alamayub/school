@@ -23,13 +23,11 @@ class SubmitButton extends StatelessWidget {
         label: Text(
           title,
           style: context.text.titleSmall?.copyWith(
+            fontSize: 13,
             color: Colors.white,
           ),
         ),
-        icon: Icon(
-          icon,
-          color: Colors.white,
-        ),
+        icon: Icon(icon, size: 18, color: Colors.white),
         style: TextButton.styleFrom(
           backgroundColor: ColorConstants.primary,
           disabledBackgroundColor: Colors.grey,

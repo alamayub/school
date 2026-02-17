@@ -3,6 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../providers/school_provider.dart';
+import '../widgets/generic/submit_button.dart';
 
 class SchoolRegistrationScreen extends HookConsumerWidget {
   const SchoolRegistrationScreen({super.key});
@@ -16,19 +17,18 @@ class SchoolRegistrationScreen extends HookConsumerWidget {
         child: SizedBox(
           width: 400,
           child: Column(
+            spacing: 16,
             mainAxisSize: MainAxisSize.min,
             children: [
               const Text("Register School"),
-              const SizedBox(height: 16),
               TextField(controller: nameController),
-              const SizedBox(height: 16),
-              ElevatedButton(
+              SubmitButton(
+                title: "Create",
                 onPressed: () async {
                   final repo = ref.read(schoolRepositoryProvider);
                   await repo.createSchool(name: nameController.text);
                   ref.invalidate(schoolProvider);
                 },
-                child: const Text("Create"),
               ),
             ],
           ),

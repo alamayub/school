@@ -78,13 +78,10 @@ extension ScreenTypeExtension on BuildContext {
 
   void pop() => Navigator.pop(this);
 
-  /// Shorthand for Theme.of(context)
   ThemeData get theme => Theme.of(this);
 
-  /// Shorthand for Theme.of(context).textTheme
   TextTheme get text => theme.textTheme;
 
-  /// Shorthand for Theme.of(context).colorScheme
   ColorScheme get color => theme.colorScheme;
 
   Future<bool?> showGenericDialog({
@@ -111,16 +108,22 @@ extension ScreenTypeExtension on BuildContext {
   // show snackbbar
   void showSnackbar(
     String message, {
-    SnackbarType type = SnackbarType.success,
+    int type = 1,
+    // 1 for success, 0 for warning -1 for error
     Duration duration = const Duration(seconds: 5),
   }) {
+    final snackbarType = type == 1
+        ? SnackbarType.success
+        : type == -1
+        ? SnackbarType.error
+        : SnackbarType.warning;
     final overlay = Overlay.of(this);
     late OverlayEntry entry;
 
     entry = OverlayEntry(
       builder: (_) => SnackbarWidget(
         message: message,
-        type: type,
+        type: snackbarType,
         duration: duration,
         onDismiss: () => entry.remove(),
       ),
@@ -177,6 +180,16 @@ extension ScreenTypeExtension on BuildContext {
       ),
     );
   }
+
+  Widget fabTo(
+    Function()? onPressed, {
+    IconData icon = Icons.add,
+    String? tooltip,
+  }) => FloatingActionButton(
+    tooltip: tooltip,
+    onPressed: onPressed,
+    child: Icon(icon, color: Colors.white, size: 30),
+  );
 
   /// Returns the widget so you can place it anywhere in the UI.
   Widget popupMenuButton<T>({
