@@ -11,3 +11,7 @@ final academicYearRepositoryProvider = Provider<AcademicYearRepository>((ref) {
 final academicYearsProvider = StreamProvider(
   (ref) => ref.watch(academicYearRepositoryProvider).watchAcademicYears(),
 );
+
+final activeAcademicYearProvider = FutureProvider(
+  (ref) => ref.watch(academicYearRepositoryProvider).getActiveYear(),
+);

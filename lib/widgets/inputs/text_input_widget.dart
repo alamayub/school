@@ -4,8 +4,9 @@ import '../../config/extensions.dart';
 
 class TextInputWidget extends StatelessWidget {
   final bool enabled;
-  final TextEditingController controller;
-  final String labelText;
+  final TextEditingController? controller;
+  final String? initialValue;
+  final String? labelText;
   final String? hintText;
   final bool required;
   final TextInputType keyboardType;
@@ -13,11 +14,13 @@ class TextInputWidget extends StatelessWidget {
   final int maxLines;
   final Function(String)? onChanged;
   final String? Function(String?)? validator;
+
   const TextInputWidget({
     super.key,
     this.enabled = true,
-    required this.controller,
-    required this.labelText,
+    this.controller,
+    this.initialValue,
+    this.labelText,
     this.hintText,
     this.required = true,
     this.keyboardType = TextInputType.text,
@@ -25,20 +28,24 @@ class TextInputWidget extends StatelessWidget {
     this.maxLines = 1,
     this.onChanged,
     this.validator,
-  });
+  }) : assert(
+         controller == null || initialValue == null,
+         'You cannot provide both controller and initialValue',
+       );
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       enabled: enabled,
+      controller: controller,
+      initialValue: controller == null ? initialValue : null,
       minLines: minLines,
       maxLines: maxLines,
-      controller: controller,
+      keyboardType: keyboardType,
       style: context.text.labelMedium?.copyWith(
         fontSize: 13,
         fontWeight: FontWeight.w500,
       ),
-      keyboardType: keyboardType,
       decoration: InputDecoration(labelText: labelText, hintText: hintText),
       validator:
           validator ??

@@ -7,7 +7,7 @@ import '../../config/extensions.dart';
 
 class DateInput extends HookWidget {
   final bool isRequired;
-  final String label;
+  final String? label;
   final DateTime? initialDate;
   final ValueChanged<DateTime>? onChanged;
 
@@ -38,7 +38,7 @@ class DateInput extends HookWidget {
       decoration: InputDecoration(
         labelText: label,
         hintText: "DD/MM/YYYY",
-        suffixIcon: const Icon(Icons.calendar_today_outlined),
+        // suffixIcon: const Icon(Icons.calendar_today_outlined),
       ),
       onTap: () async {
         FocusScope.of(context).unfocus();

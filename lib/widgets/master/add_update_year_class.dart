@@ -3,12 +3,11 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../config/extensions.dart';
-import '../../database/app_database.dart';
-import '../../providers/academic_year_provider.dart';
 import '../../providers/master_provider.dart';
 import '../../providers/year_class_provider.dart';
 import '../inputs/dataview_widget.dart';
-import '../inputs/select_widget.dart';
+import '../inputs/select_acad_year.dart';
+import '../inputs/select_class.dart';
 import '../inputs/text_input_widget.dart';
 
 class AddUpdateYearClass extends HookConsumerWidget {
@@ -37,24 +36,16 @@ class AddUpdateYearClass extends HookConsumerWidget {
             spacing: 10,
             children: [
               Expanded(
-                child: SelectWidget<AcademicYearData>(
+                child: SelectAcadYear(
                   value: selectedYear.value,
-                  provider: academicYearsProvider,
-                  hint: "Select Academic Year",
                   onChanged: (val) => selectedYear.value = val,
-                  getId: (year) => year.id,
-                  getName: (year) => year.name,
                 ),
               ),
 
               Expanded(
-                child: SelectWidget<MasterClassData>(
+                child: SelectClass(
                   value: selectedClass.value,
-                  provider: masterClassesProvider,
-                  hint: "Select Class",
                   onChanged: (val) => selectedClass.value = val,
-                  getId: (classData) => classData.id,
-                  getName: (classData) => classData.name,
                 ),
               ),
             ],

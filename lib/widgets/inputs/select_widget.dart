@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:hooks_riverpod/misc.dart';
-import 'package:school/config/extensions.dart';
 
+import '../../config/extensions.dart';
 import 'dataview_widget.dart';
 
 class SelectWidget<T> extends StatelessWidget {

@@ -1,0 +1,20 @@
+import 'package:flutter/material.dart';
+
+import '../config/extensions.dart';
+import '../widgets/student/bulk_student_admission.dart';
+import '../widgets/student/students_list.dart';
+
+class StudentScreen extends StatelessWidget {
+  const StudentScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: const StudentsList(),
+      floatingActionButton: context.fabTo(
+        // () => context.showAppBottomSheet(const StudentsAdmission()),
+        () => context.push(const BulkStudentAdmission()),
+      ),
+    );
+  }
+}

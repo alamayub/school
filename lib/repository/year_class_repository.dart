@@ -63,6 +63,12 @@ class YearClassRepository {
     });
   }
 
+  Future<List<YearClassData>> getYearClassesByYear(int academicYearId) {
+    return (db.select(
+      db.yearClasses,
+    )..where((tbl) => tbl.academicYearId.equals(academicYearId))).get();
+  }
+
   Stream<List<YearClassView>> watchYearClasses() {
     final baseQuery = db.select(db.yearClasses).join([
       innerJoin(
@@ -127,5 +133,11 @@ class YearClassRepository {
         );
       }).toList();
     });
+  }
+
+  Future<List<SectionData>> getSectionsByYearClass(int yearClassId) {
+    return (db.select(
+      db.sections,
+    )..where((tbl) => tbl.yearClassId.equals(yearClassId))).get();
   }
 }

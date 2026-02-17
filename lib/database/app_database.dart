@@ -101,6 +101,61 @@ class YearClassSubjects extends Table {
   ];
 }
 
+@DataClassName('StudentsData')
+class Students extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  TextColumn get registrationNo => text()(); 
+
+  TextColumn get firstName => text()();
+  TextColumn get lastName => text().nullable()();
+  DateTimeColumn get dob => dateTime()();
+  TextColumn get gender => text()();
+
+  TextColumn get phone => text().nullable()();
+  TextColumn get address => text().nullable()();
+
+  DateTimeColumn get createdAt =>
+      dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+        {registrationNo},
+      ];
+}
+
+@DataClassName('StudentsEnrollmentData')
+class StudentEnrollments extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  IntColumn get studentId =>
+      integer().references(Students, #id)();
+
+  IntColumn get academicYearId =>
+      integer().references(AcademicYears, #id)();
+
+  IntColumn get yearClassId =>
+      integer().references(YearClasses, #id)();
+
+  IntColumn get sectionId =>
+      integer().references(Sections, #id)();
+
+  IntColumn get rollNo => integer()();
+
+  BoolColumn get isPromoted =>
+      boolean().withDefault(const Constant(false))();
+
+  DateTimeColumn get enrolledAt =>
+      dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+        {studentId, academicYearId},
+      ];
+}
+
+
+
 @DriftDatabase(
   tables: [
     Schools,
@@ -110,13 +165,15 @@ class YearClassSubjects extends Table {
     YearClasses,
     Sections,
     YearClassSubjects,
+    Students,
+    StudentEnrollments,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(

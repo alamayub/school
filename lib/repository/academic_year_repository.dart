@@ -37,9 +37,8 @@ class AcademicYearRepository {
   }
 
   Future<AcademicYearData?> getActiveYear() async {
-  return (db.select(db.academicYears)
-        ..where((tbl) => tbl.isActive.equals(true)))
-      .getSingleOrNull();
-}
-
+    return (db.select(
+      db.academicYears,
+    )..where((tbl) => tbl.isActive.equals(true))).getSingleOrNull();
+  }
 }
