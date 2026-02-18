@@ -44,6 +44,7 @@ class GenericTable<T> extends StatelessWidget {
           width: MediaQuery.of(context).size.width,
           child: DataTable(
             columnSpacing: 8,
+            horizontalMargin: 8,
             dataRowMinHeight: 24,
             dataRowMaxHeight: 32,
             headingRowHeight: 36,

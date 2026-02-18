@@ -7,11 +7,22 @@ import 'package:path_provider/path_provider.dart';
 
 part 'app_database.g.dart';
 
+@DataClassName('SchoolsData')
 class Schools extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text()();
   TextColumn get address => text().nullable()();
   TextColumn get phone => text().nullable()();
+  TextColumn get logoPath => text().nullable()();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
+}
+
+@DataClassName('RolesData')
+class Roles extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  TextColumn get description => text().nullable()();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
 
@@ -47,6 +58,8 @@ class MasterClasses extends Table {
 class MasterSubjects extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text()();
+  TextColumn get code => text()();
+  TextColumn get description => text().nullable()();
   BoolColumn get isActive => boolean().withDefault(const Constant(true))();
 
   @override
@@ -58,11 +71,8 @@ class MasterSubjects extends Table {
 @DataClassName('YearClassData')
 class YearClasses extends Table {
   IntColumn get id => integer().autoIncrement()();
-
   IntColumn get academicYearId => integer().references(AcademicYears, #id)();
-
   IntColumn get masterClassId => integer().references(MasterClasses, #id)();
-
   BoolColumn get isActive => boolean().withDefault(const Constant(true))();
 
   @override
@@ -74,11 +84,8 @@ class YearClasses extends Table {
 @DataClassName('SectionData')
 class Sections extends Table {
   IntColumn get id => integer().autoIncrement()();
-
   IntColumn get yearClassId => integer().references(YearClasses, #id)();
-
   TextColumn get name => text()();
-
   BoolColumn get isActive => boolean().withDefault(const Constant(true))();
 
   @override
@@ -90,9 +97,7 @@ class Sections extends Table {
 @DataClassName('YearClassSubjectData')
 class YearClassSubjects extends Table {
   IntColumn get id => integer().autoIncrement()();
-
   IntColumn get yearClassId => integer().references(YearClasses, #id)();
-
   IntColumn get masterSubjectId => integer().references(MasterSubjects, #id)();
 
   @override
@@ -104,61 +109,135 @@ class YearClassSubjects extends Table {
 @DataClassName('StudentsData')
 class Students extends Table {
   IntColumn get id => integer().autoIncrement()();
-
-  TextColumn get registrationNo => text()(); 
-
+  TextColumn get registrationNo => text()();
   TextColumn get firstName => text()();
   TextColumn get lastName => text().nullable()();
   DateTimeColumn get dob => dateTime()();
   TextColumn get gender => text()();
-
   TextColumn get phone => text().nullable()();
   TextColumn get address => text().nullable()();
-
-  DateTimeColumn get createdAt =>
-      dateTime().withDefault(currentDateAndTime)();
+  TextColumn get imageUrl => text().nullable()();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 
   @override
   List<Set<Column>> get uniqueKeys => [
-        {registrationNo},
-      ];
+    {registrationNo},
+  ];
 }
 
 @DataClassName('StudentsEnrollmentData')
 class StudentEnrollments extends Table {
   IntColumn get id => integer().autoIncrement()();
-
-  IntColumn get studentId =>
-      integer().references(Students, #id)();
-
-  IntColumn get academicYearId =>
-      integer().references(AcademicYears, #id)();
-
-  IntColumn get yearClassId =>
-      integer().references(YearClasses, #id)();
-
-  IntColumn get sectionId =>
-      integer().references(Sections, #id)();
-
+  IntColumn get studentId => integer().references(Students, #id)();
+  IntColumn get academicYearId => integer().references(AcademicYears, #id)();
+  IntColumn get yearClassId => integer().references(YearClasses, #id)();
+  IntColumn get sectionId => integer().references(Sections, #id)();
   IntColumn get rollNo => integer()();
-
-  BoolColumn get isPromoted =>
-      boolean().withDefault(const Constant(false))();
-
-  DateTimeColumn get enrolledAt =>
-      dateTime().withDefault(currentDateAndTime)();
+  BoolColumn get isPromoted => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get enrolledAt => dateTime().withDefault(currentDateAndTime)();
 
   @override
   List<Set<Column>> get uniqueKeys => [
-        {studentId, academicYearId},
-      ];
+    {studentId, academicYearId},
+  ];
 }
 
+// fee & salary management
+@DataClassName('FeeTypesData')
+class FeeTypes extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
 
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {name},
+  ];
+}
+
+@DataClassName('FeeStructuresData')
+class FeeStructures extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get academicYearId => integer().references(AcademicYears, #id)();
+  IntColumn get yearClassId => integer().references(YearClasses, #id)();
+  IntColumn get feeTypeId => integer().references(FeeTypes, #id)();
+  RealColumn get amount => real()();
+  BoolColumn get isMonthly => boolean().withDefault(const Constant(false))();
+  IntColumn get months => integer().nullable()();
+}
+
+@DataClassName('StudentFeesData')
+class StudentFees extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get studentId => integer().references(Students, #id)();
+  IntColumn get academicYearId => integer().references(AcademicYears, #id)();
+  IntColumn get feeTypeId => integer().references(FeeTypes, #id)();
+  TextColumn get month => text().nullable()();
+  RealColumn get totalAmount => real()();
+  RealColumn get paidAmount => real().withDefault(const Constant(0))();
+  IntColumn get installmentCount => integer().nullable()();
+  RealColumn get installmentAmount => real().nullable()();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+}
+
+@DataClassName('ReceiptsData')
+class Receipts extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get receiptNo => text()();
+  IntColumn get studentId => integer().references(Students, #id)();
+  RealColumn get totalAmount => real()();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {receiptNo},
+  ];
+}
+
+@DataClassName('FeeTransactionsData')
+class FeeTransactions extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get studentFeeId => integer().references(StudentFees, #id)();
+  IntColumn get receiptId => integer().references(Receipts, #id)();
+  RealColumn get amount => real()();
+  TextColumn get paymentMode => text()();
+  DateTimeColumn get paidAt => dateTime().withDefault(currentDateAndTime)();
+}
+
+@DataClassName('StaffsData')
+class Staffs extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  IntColumn get roleId => integer().references(Roles, #id)();
+  RealColumn get salary => real()();
+  TextColumn get phone => text().nullable()();
+  TextColumn get address => text().nullable()();
+  TextColumn get imageUrl => text().nullable()();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
+}
+
+@DataClassName('SalaryRecordsData')
+class SalaryRecords extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get staffId => integer().references(Staffs, #id)();
+  TextColumn get month => text()();
+  RealColumn get totalSalary => real()();
+  RealColumn get paidAmount => real().withDefault(const Constant(0))();
+}
+
+@DataClassName('SalaryPaymentsData')
+class SalaryPayments extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get salaryRecordId => integer().references(SalaryRecords, #id)();
+  RealColumn get amount => real()();
+  DateTimeColumn get paidAt => dateTime().withDefault(currentDateAndTime)();
+}
 
 @DriftDatabase(
   tables: [
     Schools,
+    Roles,
     AcademicYears,
     MasterClasses,
     MasterSubjects,
@@ -167,13 +246,21 @@ class StudentEnrollments extends Table {
     YearClassSubjects,
     Students,
     StudentEnrollments,
+    FeeTypes,
+    FeeStructures,
+    StudentFees,
+    Receipts,
+    FeeTransactions,
+    Staffs,
+    SalaryRecords,
+    SalaryPayments,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 13;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(

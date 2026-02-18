@@ -28,23 +28,20 @@ class SelectWidget<T> extends StatelessWidget {
     return DataViewWidget<List<T>>(
       provider: provider,
       dataBuilder: (items) {
-        return Container(
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.grey.shade300),
-            borderRadius: BorderRadius.circular(6),
-          ),
-          child: DropdownButton<int>(
-            isDense: true,
+        return SizedBox(
+          height: 42,
+          child: DropdownButtonFormField<int>(
             isExpanded: true,
-            value: value,
+            initialValue: value,
             hint: Text(hint),
             style: context.text.labelMedium?.copyWith(
               fontSize: 13,
               fontWeight: FontWeight.w500,
             ),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            underline: const SizedBox(),
-            icon: const Icon(Icons.keyboard_arrow_down, size: 20),
+            borderRadius: BorderRadius.circular(6),
+            padding: EdgeInsets.zero,
+            iconSize: 20,
+            icon: const Icon(Icons.keyboard_arrow_down),
             items: items
                 .map(
                   (e) => DropdownMenuItem(
@@ -54,6 +51,7 @@ class SelectWidget<T> extends StatelessWidget {
                 )
                 .toList(),
             onChanged: onChanged,
+            validator: (x) => x == null ? 'Please select value!' : null,
           ),
         );
       },

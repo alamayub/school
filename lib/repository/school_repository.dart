@@ -7,7 +7,7 @@ class SchoolRepository {
 
   SchoolRepository(this.db);
 
-  Future<School?> getSchool() async {
+  Future<SchoolsData?> getSchool() async {
     final result = await db.select(db.schools).get();
     if (result.isEmpty) return null;
     return result.first;
@@ -29,12 +29,24 @@ class SchoolRepository {
         );
   }
 
-  Future<void> createSchoolWithDefaults({required String schoolName}) async {
+  Future<void> createSchoolWithDefaults({
+    required String schoolName,
+    required String? address,
+    required String? phone,
+    required String? logoPath,
+  }) async {
     await db.transaction(() async {
       /// 1️⃣ Create School
       await db
           .into(db.schools)
-          .insert(SchoolsCompanion.insert(name: schoolName.trim()));
+          .insert(
+            SchoolsCompanion.insert(
+              name: schoolName.trim(),
+              address: Value(address),
+              phone: Value(phone),
+              logoPath: Value(logoPath),
+            ),
+          );
 
       /// 2️⃣ Generate Academic Year Automatically
       final academicYear = generateAcademicYear();
@@ -70,23 +82,58 @@ class SchoolRepository {
       });
 
       /// 6️⃣ Seed Subjects
-      final subjects = [
-        "Mathematics",
-        "English",
-        "Science",
-        "Computer",
-        "Hindi",
-      ];
+      Map<String, String> subjects = {
+        "MTH": "Mathematics",
+        "EN": "English",
+        "SC": "Science",
+        "COM": "Computer",
+        "NP": "Nepali",
+      };
 
       await db.batch((batch) {
         batch.insertAll(
           db.masterSubjects,
-          subjects
-              .map((name) => MasterSubjectsCompanion.insert(name: name))
+          subjects.entries
+              .map(
+                (entry) => MasterSubjectsCompanion.insert(
+                  name: entry.value,
+                  code: entry.key,
+                ),
+              )
               .toList(),
           mode: InsertMode.insertOrIgnore,
         );
       });
+    });
+
+    // fee types
+    final feeType = ["Tuition", "Exam", "Admission", "Transport"];
+
+    await db.batch((batch) {
+      batch.insertAll(
+        db.feeTypes,
+        feeType.map((name) => FeeTypesCompanion.insert(name: name)).toList(),
+        mode: InsertMode.insertOrIgnore,
+      );
+    });
+
+    // roles
+    final roles = [
+      "principal",
+      "teacher",
+      "accountant",
+      "librarian",
+      "clerk",
+      "peon",
+      "other",
+    ];
+
+    await db.batch((batch) {
+      batch.insertAll(
+        db.roles,
+        roles.map((name) => RolesCompanion.insert(name: name)).toList(),
+        mode: InsertMode.insertOrIgnore,
+      );
     });
   }
 }

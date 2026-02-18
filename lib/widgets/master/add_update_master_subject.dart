@@ -3,7 +3,6 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../config/extensions.dart';
-import '../../providers/master_provider.dart';
 import '../inputs/text_input_widget.dart';
 
 class AddUpdateMasterSubject extends HookConsumerWidget {
@@ -36,10 +35,11 @@ class AddUpdateMasterSubject extends HookConsumerWidget {
 
               try {
                 if (nameController.text.isEmpty) return;
-                await ref
-                    .read(masterRepositoryProvider)
-                    .createMasterSubject(nameController.text.trim());
-                context.showSnackbar("Subject created successfully.");
+                // TODO: Map<String, String> will be passed here
+                // await ref
+                //     .read(masterRepositoryProvider)
+                //     .createMasterSubject(nameController.text.trim());
+                // context.showSnackbar("Subject created successfully.");
                 context.pop();
               } catch (e) {
                 context.showSnackbar(e.toString(), type: -1);

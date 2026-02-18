@@ -9,7 +9,7 @@ final schoolRepositoryProvider = Provider<SchoolRepository>((ref) {
   return SchoolRepository(db);
 });
 
-final schoolProvider = FutureProvider<School?>((ref) async {
+final schoolProvider = FutureProvider<SchoolsData?>((ref) async {
   final repo = ref.read(schoolRepositoryProvider);
   return await repo.getSchool();
 });

@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 
 import '../providers/global_provider.dart';
 import '../widgets/generic/snackbar_widget.dart';
+import 'constants.dart';
 import 'enums.dart';
 
 extension LightColorExtension on Color {
@@ -47,6 +48,11 @@ extension LoadExtension on WidgetRef {
 }
 
 extension ScreenTypeExtension on BuildContext {
+  bool get isDark => Theme.of(this).brightness == Brightness.dark;
+  Color get containerBg =>
+      isDark ? AppColors.darkSurface : AppColors.lightSurface;
+  Color get borderColor => isDark ? Colors.grey.shade700 : Colors.grey.shade300;
+
   bool get isMobile => MediaQuery.of(this).size.width < 600;
   bool get isTablet =>
       MediaQuery.of(this).size.width >= 600 &&

@@ -86,32 +86,44 @@ class MasterRepository {
         .write(MasterSubjectsCompanion(name: Value(name)));
   }
 
-  Future<void> createMultipleMasterSubjects(List<String> names) async {
-    final cleaned = names
-        .map((e) => e.trim())
-        .where((e) => e.isNotEmpty)
-        .toSet()
-        .toList();
+  Future<void> createMultipleMasterSubjects(
+    Map<String, String> subjects,
+  ) async {
+    final cleaned = <String, String>{};
+
+    for (final entry in subjects.entries) {
+      final code = entry.key.trim();
+      final name = entry.value.trim();
+
+      if (code.isNotEmpty && name.isNotEmpty) {
+        cleaned[code] = name;
+      }
+    }
 
     if (cleaned.isEmpty) return;
 
     await db.batch((batch) {
       batch.insertAll(
         db.masterSubjects,
-        cleaned
-            .map((name) => MasterSubjectsCompanion.insert(name: name))
+        cleaned.entries
+            .map(
+              (entry) => MasterSubjectsCompanion.insert(
+                code: entry.key,
+                name: entry.value,
+              ),
+            )
             .toList(),
         mode: InsertMode.insertOrIgnore,
       );
     });
   }
 
-  Future<void> createMasterSubject(String name) async {
+  Future<void> createMasterSubject(String name, String code) async {
     final trimmed = name.trim();
     if (trimmed.isEmpty) return;
     await db
         .into(db.masterSubjects)
-        .insert(MasterSubjectsCompanion.insert(name: trimmed));
+        .insert(MasterSubjectsCompanion.insert(name: trimmed, code: code));
   }
 
   Stream<List<MasterSubjectData>> watchMasterSubjects() {

@@ -10,6 +10,7 @@ import '../../repository/student_repository.dart';
 import '../inputs/date_input.dart';
 import '../inputs/select_acad_year.dart';
 import '../inputs/select_class.dart';
+import '../inputs/select_gender.dart';
 import '../inputs/select_section.dart';
 import '../inputs/text_input_widget.dart';
 
@@ -77,24 +78,20 @@ class BulkStudentAdmission extends HookConsumerWidget {
       required String value,
       required Function(String) onChanged,
       TextInputType keyboardType = TextInputType.text,
-    }) {
-      return DataCell(
-        TextInputWidget(
-          initialValue: value,
-          keyboardType: keyboardType,
-          onChanged: onChanged,
-        ),
-      );
-    }
+      required String hint,
+    }) => DataCell(
+      TextInputWidget(
+        hintText: hint,
+        initialValue: value,
+        keyboardType: keyboardType,
+        onChanged: onChanged,
+      ),
+    );
 
     DataCell genderCell(int index) {
       return DataCell(
-        DropdownButtonFormField<String>(
+        SelectGender(
           value: students.value[index].gender,
-          items: [
-            "male",
-            "female",
-          ].map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(),
           onChanged: (val) {
             if (val != null) {
               updateStudent(index, students.value[index].copyWith(gender: val));
@@ -227,6 +224,7 @@ class BulkStudentAdmission extends HookConsumerWidget {
                           cells: [
                             textCell(
                               index: index,
+                              hint: '1, 2, 3...',
                               value: student.rollNo.toString(),
                               keyboardType: TextInputType.number,
                               onChanged: (val) => updateStudent(
@@ -238,6 +236,7 @@ class BulkStudentAdmission extends HookConsumerWidget {
                             ),
                             textCell(
                               index: index,
+                              hint: 'Ravi, Ayub, ...',
                               value: student.firstName,
                               onChanged: (val) => updateStudent(
                                 index,
@@ -246,6 +245,7 @@ class BulkStudentAdmission extends HookConsumerWidget {
                             ),
                             textCell(
                               index: index,
+                              hint: 'Kumar, Ahmed, ...',
                               value: student.lastName,
                               onChanged: (val) => updateStudent(
                                 index,
@@ -265,6 +265,7 @@ class BulkStudentAdmission extends HookConsumerWidget {
                             genderCell(index),
                             textCell(
                               index: index,
+                              hint: '03001234567',
                               value: student.phone,
                               keyboardType: TextInputType.phone,
                               onChanged: (val) => updateStudent(
@@ -274,6 +275,7 @@ class BulkStudentAdmission extends HookConsumerWidget {
                             ),
                             textCell(
                               index: index,
+                              hint: 'House No, Street, City...',
                               value: student.address,
                               onChanged: (val) => updateStudent(
                                 index,
