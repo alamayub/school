@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 
 import '../../config/extensions.dart';
 
@@ -35,6 +36,7 @@ class TextInputWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isNumberKeyboard = keyboardType == TextInputType.number;
     return TextFormField(
       enabled: enabled,
       controller: controller,
@@ -42,6 +44,9 @@ class TextInputWidget extends StatelessWidget {
       minLines: minLines,
       maxLines: maxLines,
       keyboardType: keyboardType,
+      inputFormatters: isNumberKeyboard
+          ? [FilteringTextInputFormatter.digitsOnly]
+          : null,
       style: context.text.labelMedium?.copyWith(
         fontSize: 13,
         fontWeight: FontWeight.w500,

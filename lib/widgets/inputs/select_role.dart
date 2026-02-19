@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../config/extensions.dart';
 import '../../database/app_database.dart';
 import '../../providers/role_provider.dart';
 import 'select_widget.dart';
@@ -17,7 +18,7 @@ class SelectRole extends StatelessWidget {
       hint: "Select Section",
       onChanged: onChanged,
       getId: (sectionData) => sectionData.id,
-      getName: (sectionData) => sectionData.name,
+      getName: (sectionData) => sectionData.name.capitalize,
     );
   }
 }
