@@ -118,7 +118,10 @@ class MasterRepository {
     });
   }
 
-  Future<void> createMasterSubject(String name, String code) async {
+  Future<void> createMasterSubject({
+    required String name,
+    required String code,
+  }) async {
     final trimmed = name.trim();
     if (trimmed.isEmpty) return;
     await db

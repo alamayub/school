@@ -1,7 +1,7 @@
 class StudentLedgerModel {
   final int id;
   final String feeType;
-  final String? month;
+  final int? month;
   final double total;
   final double paid;
   final double due;

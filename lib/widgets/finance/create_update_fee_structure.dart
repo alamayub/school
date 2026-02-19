@@ -102,7 +102,7 @@ class CreateUpdateFeeStructure extends HookConsumerWidget {
                       feeTypeId: selectedFeeTypeId.value!,
                       amount: double.parse(amountController.text),
                       isMonthly: isMonthly.value,
-                      months: isMonthly.value
+                      month: isMonthly.value
                           ? int.parse(monthsController.text)
                           : null,
                     );

@@ -30,6 +30,43 @@ InputDecorationTheme _inputDecorationTheme(bool isDark) => InputDecorationTheme(
   hintStyle: TextStyle(fontSize: 13, fontWeight: FontWeight.normal),
 );
 
+TabBarThemeData _tabBarThemeData(bool isDark) => TabBarThemeData(
+  indicatorSize: TabBarIndicatorSize.tab,
+  dividerHeight: 0,
+
+  // Text colors
+  labelColor: isDark ? AppColors.darkText : Colors.white,
+  unselectedLabelColor: isDark
+      ? AppColors.darkText.withAlpha(0.7.toAlpha)
+      : AppColors.lightText.withAlpha(0.7.toAlpha),
+
+  labelStyle: const TextStyle(
+    height: 1,
+    fontSize: 13,
+    fontWeight: FontWeight.w600,
+  ),
+  unselectedLabelStyle: const TextStyle(
+    height: 1,
+    fontSize: 13,
+    fontWeight: FontWeight.w500,
+  ),
+
+  splashBorderRadius: BorderRadius.circular(24),
+
+  // Selected tab indicator
+  indicator: BoxDecoration(
+    color: AppColors.primary,
+    borderRadius: BorderRadius.circular(24),
+    boxShadow: [
+      BoxShadow(
+        blurRadius: 10,
+        offset: const Offset(0, 4),
+        color: AppColors.primary.withAlpha((isDark ? 0.5 : 0.35).toAlpha),
+      ),
+    ],
+  ),
+);
+
 class AppTextTheme {
   static TextTheme lightTextTheme = TextTheme(
     // ===== DISPLAY =====
@@ -131,6 +168,8 @@ class AppTheme {
     materialTapTargetSize: MaterialTapTargetSize.padded,
 
     dropdownMenuTheme: _dropdownMenuTheme(false),
+
+    tabBarTheme: _tabBarThemeData(false),
 
     colorScheme: const ColorScheme(
       brightness: Brightness.light,
@@ -239,6 +278,7 @@ class AppTheme {
     fontFamily: AppColors.font,
     visualDensity: VisualDensity.adaptivePlatformDensity,
 
+    tabBarTheme: _tabBarThemeData(true),
     dropdownMenuTheme: _dropdownMenuTheme(true),
 
     colorScheme: const ColorScheme(

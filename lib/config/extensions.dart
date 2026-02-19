@@ -53,6 +53,8 @@ extension ScreenTypeExtension on BuildContext {
       isDark ? AppColors.darkSurface : AppColors.lightSurface;
   Color get borderColor => isDark ? Colors.grey.shade700 : Colors.grey.shade300;
 
+  EdgeInsets get tabPadding => EdgeInsets.symmetric(horizontal: 16).copyWith(bottom: 12);
+
   bool get isMobile => MediaQuery.of(this).size.width < 600;
   bool get isTablet =>
       MediaQuery.of(this).size.width >= 600 &&

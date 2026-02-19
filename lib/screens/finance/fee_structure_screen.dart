@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../config/extensions.dart';
-import '../../models/fee_structure_model.dart';
+import '../../models/finance/fee_structure_model.dart';
 import '../../providers/finance_provider.dart';
 import '../../widgets/finance/create_update_fee_structure.dart';
 import '../../widgets/generic/generic_table.dart';

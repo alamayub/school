@@ -4171,10 +4171,10 @@ class $FeeStructuresTable extends FeeStructures
     ),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _monthsMeta = const VerificationMeta('months');
+  static const VerificationMeta _monthMeta = const VerificationMeta('month');
   @override
-  late final GeneratedColumn<int> months = GeneratedColumn<int>(
-    'months',
+  late final GeneratedColumn<int> month = GeneratedColumn<int>(
+    'month',
     aliasedName,
     true,
     type: DriftSqlType.int,
@@ -4188,7 +4188,7 @@ class $FeeStructuresTable extends FeeStructures
     feeTypeId,
     amount,
     isMonthly,
-    months,
+    month,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -4249,10 +4249,10 @@ class $FeeStructuresTable extends FeeStructures
         isMonthly.isAcceptableOrUnknown(data['is_monthly']!, _isMonthlyMeta),
       );
     }
-    if (data.containsKey('months')) {
+    if (data.containsKey('month')) {
       context.handle(
-        _monthsMeta,
-        months.isAcceptableOrUnknown(data['months']!, _monthsMeta),
+        _monthMeta,
+        month.isAcceptableOrUnknown(data['month']!, _monthMeta),
       );
     }
     return context;
@@ -4288,9 +4288,9 @@ class $FeeStructuresTable extends FeeStructures
         DriftSqlType.bool,
         data['${effectivePrefix}is_monthly'],
       )!,
-      months: attachedDatabase.typeMapping.read(
+      month: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
-        data['${effectivePrefix}months'],
+        data['${effectivePrefix}month'],
       ),
     );
   }
@@ -4309,7 +4309,7 @@ class FeeStructuresData extends DataClass
   final int feeTypeId;
   final double amount;
   final bool isMonthly;
-  final int? months;
+  final int? month;
   const FeeStructuresData({
     required this.id,
     required this.academicYearId,
@@ -4317,7 +4317,7 @@ class FeeStructuresData extends DataClass
     required this.feeTypeId,
     required this.amount,
     required this.isMonthly,
-    this.months,
+    this.month,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -4328,8 +4328,8 @@ class FeeStructuresData extends DataClass
     map['fee_type_id'] = Variable<int>(feeTypeId);
     map['amount'] = Variable<double>(amount);
     map['is_monthly'] = Variable<bool>(isMonthly);
-    if (!nullToAbsent || months != null) {
-      map['months'] = Variable<int>(months);
+    if (!nullToAbsent || month != null) {
+      map['month'] = Variable<int>(month);
     }
     return map;
   }
@@ -4342,9 +4342,9 @@ class FeeStructuresData extends DataClass
       feeTypeId: Value(feeTypeId),
       amount: Value(amount),
       isMonthly: Value(isMonthly),
-      months: months == null && nullToAbsent
+      month: month == null && nullToAbsent
           ? const Value.absent()
-          : Value(months),
+          : Value(month),
     );
   }
 
@@ -4360,7 +4360,7 @@ class FeeStructuresData extends DataClass
       feeTypeId: serializer.fromJson<int>(json['feeTypeId']),
       amount: serializer.fromJson<double>(json['amount']),
       isMonthly: serializer.fromJson<bool>(json['isMonthly']),
-      months: serializer.fromJson<int?>(json['months']),
+      month: serializer.fromJson<int?>(json['month']),
     );
   }
   @override
@@ -4373,7 +4373,7 @@ class FeeStructuresData extends DataClass
       'feeTypeId': serializer.toJson<int>(feeTypeId),
       'amount': serializer.toJson<double>(amount),
       'isMonthly': serializer.toJson<bool>(isMonthly),
-      'months': serializer.toJson<int?>(months),
+      'month': serializer.toJson<int?>(month),
     };
   }
 
@@ -4384,7 +4384,7 @@ class FeeStructuresData extends DataClass
     int? feeTypeId,
     double? amount,
     bool? isMonthly,
-    Value<int?> months = const Value.absent(),
+    Value<int?> month = const Value.absent(),
   }) => FeeStructuresData(
     id: id ?? this.id,
     academicYearId: academicYearId ?? this.academicYearId,
@@ -4392,7 +4392,7 @@ class FeeStructuresData extends DataClass
     feeTypeId: feeTypeId ?? this.feeTypeId,
     amount: amount ?? this.amount,
     isMonthly: isMonthly ?? this.isMonthly,
-    months: months.present ? months.value : this.months,
+    month: month.present ? month.value : this.month,
   );
   FeeStructuresData copyWithCompanion(FeeStructuresCompanion data) {
     return FeeStructuresData(
@@ -4406,7 +4406,7 @@ class FeeStructuresData extends DataClass
       feeTypeId: data.feeTypeId.present ? data.feeTypeId.value : this.feeTypeId,
       amount: data.amount.present ? data.amount.value : this.amount,
       isMonthly: data.isMonthly.present ? data.isMonthly.value : this.isMonthly,
-      months: data.months.present ? data.months.value : this.months,
+      month: data.month.present ? data.month.value : this.month,
     );
   }
 
@@ -4419,7 +4419,7 @@ class FeeStructuresData extends DataClass
           ..write('feeTypeId: $feeTypeId, ')
           ..write('amount: $amount, ')
           ..write('isMonthly: $isMonthly, ')
-          ..write('months: $months')
+          ..write('month: $month')
           ..write(')'))
         .toString();
   }
@@ -4432,7 +4432,7 @@ class FeeStructuresData extends DataClass
     feeTypeId,
     amount,
     isMonthly,
-    months,
+    month,
   );
   @override
   bool operator ==(Object other) =>
@@ -4444,7 +4444,7 @@ class FeeStructuresData extends DataClass
           other.feeTypeId == this.feeTypeId &&
           other.amount == this.amount &&
           other.isMonthly == this.isMonthly &&
-          other.months == this.months);
+          other.month == this.month);
 }
 
 class FeeStructuresCompanion extends UpdateCompanion<FeeStructuresData> {
@@ -4454,7 +4454,7 @@ class FeeStructuresCompanion extends UpdateCompanion<FeeStructuresData> {
   final Value<int> feeTypeId;
   final Value<double> amount;
   final Value<bool> isMonthly;
-  final Value<int?> months;
+  final Value<int?> month;
   const FeeStructuresCompanion({
     this.id = const Value.absent(),
     this.academicYearId = const Value.absent(),
@@ -4462,7 +4462,7 @@ class FeeStructuresCompanion extends UpdateCompanion<FeeStructuresData> {
     this.feeTypeId = const Value.absent(),
     this.amount = const Value.absent(),
     this.isMonthly = const Value.absent(),
-    this.months = const Value.absent(),
+    this.month = const Value.absent(),
   });
   FeeStructuresCompanion.insert({
     this.id = const Value.absent(),
@@ -4471,7 +4471,7 @@ class FeeStructuresCompanion extends UpdateCompanion<FeeStructuresData> {
     required int feeTypeId,
     required double amount,
     this.isMonthly = const Value.absent(),
-    this.months = const Value.absent(),
+    this.month = const Value.absent(),
   }) : academicYearId = Value(academicYearId),
        yearClassId = Value(yearClassId),
        feeTypeId = Value(feeTypeId),
@@ -4483,7 +4483,7 @@ class FeeStructuresCompanion extends UpdateCompanion<FeeStructuresData> {
     Expression<int>? feeTypeId,
     Expression<double>? amount,
     Expression<bool>? isMonthly,
-    Expression<int>? months,
+    Expression<int>? month,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -4492,7 +4492,7 @@ class FeeStructuresCompanion extends UpdateCompanion<FeeStructuresData> {
       if (feeTypeId != null) 'fee_type_id': feeTypeId,
       if (amount != null) 'amount': amount,
       if (isMonthly != null) 'is_monthly': isMonthly,
-      if (months != null) 'months': months,
+      if (month != null) 'month': month,
     });
   }
 
@@ -4503,7 +4503,7 @@ class FeeStructuresCompanion extends UpdateCompanion<FeeStructuresData> {
     Value<int>? feeTypeId,
     Value<double>? amount,
     Value<bool>? isMonthly,
-    Value<int?>? months,
+    Value<int?>? month,
   }) {
     return FeeStructuresCompanion(
       id: id ?? this.id,
@@ -4512,7 +4512,7 @@ class FeeStructuresCompanion extends UpdateCompanion<FeeStructuresData> {
       feeTypeId: feeTypeId ?? this.feeTypeId,
       amount: amount ?? this.amount,
       isMonthly: isMonthly ?? this.isMonthly,
-      months: months ?? this.months,
+      month: month ?? this.month,
     );
   }
 
@@ -4537,8 +4537,8 @@ class FeeStructuresCompanion extends UpdateCompanion<FeeStructuresData> {
     if (isMonthly.present) {
       map['is_monthly'] = Variable<bool>(isMonthly.value);
     }
-    if (months.present) {
-      map['months'] = Variable<int>(months.value);
+    if (month.present) {
+      map['month'] = Variable<int>(month.value);
     }
     return map;
   }
@@ -4552,7 +4552,7 @@ class FeeStructuresCompanion extends UpdateCompanion<FeeStructuresData> {
           ..write('feeTypeId: $feeTypeId, ')
           ..write('amount: $amount, ')
           ..write('isMonthly: $isMonthly, ')
-          ..write('months: $months')
+          ..write('month: $month')
           ..write(')'))
         .toString();
   }
@@ -4605,6 +4605,20 @@ class $StudentFeesTable extends StudentFees
       'REFERENCES academic_years (id)',
     ),
   );
+  static const VerificationMeta _yearClassIdMeta = const VerificationMeta(
+    'yearClassId',
+  );
+  @override
+  late final GeneratedColumn<int> yearClassId = GeneratedColumn<int>(
+    'year_class_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES year_classes (id)',
+    ),
+  );
   static const VerificationMeta _feeTypeIdMeta = const VerificationMeta(
     'feeTypeId',
   );
@@ -4621,11 +4635,11 @@ class $StudentFeesTable extends StudentFees
   );
   static const VerificationMeta _monthMeta = const VerificationMeta('month');
   @override
-  late final GeneratedColumn<String> month = GeneratedColumn<String>(
+  late final GeneratedColumn<int> month = GeneratedColumn<int>(
     'month',
     aliasedName,
     true,
-    type: DriftSqlType.string,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
   static const VerificationMeta _totalAmountMeta = const VerificationMeta(
@@ -4691,6 +4705,7 @@ class $StudentFeesTable extends StudentFees
     id,
     studentId,
     academicYearId,
+    yearClassId,
     feeTypeId,
     month,
     totalAmount,
@@ -4732,6 +4747,17 @@ class $StudentFeesTable extends StudentFees
       );
     } else if (isInserting) {
       context.missing(_academicYearIdMeta);
+    }
+    if (data.containsKey('year_class_id')) {
+      context.handle(
+        _yearClassIdMeta,
+        yearClassId.isAcceptableOrUnknown(
+          data['year_class_id']!,
+          _yearClassIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_yearClassIdMeta);
     }
     if (data.containsKey('fee_type_id')) {
       context.handle(
@@ -4794,6 +4820,10 @@ class $StudentFeesTable extends StudentFees
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {studentId, academicYearId, feeTypeId, month},
+  ];
+  @override
   StudentFeesData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return StudentFeesData(
@@ -4809,12 +4839,16 @@ class $StudentFeesTable extends StudentFees
         DriftSqlType.int,
         data['${effectivePrefix}academic_year_id'],
       )!,
+      yearClassId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}year_class_id'],
+      )!,
       feeTypeId: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}fee_type_id'],
       )!,
       month: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
+        DriftSqlType.int,
         data['${effectivePrefix}month'],
       ),
       totalAmount: attachedDatabase.typeMapping.read(
@@ -4850,8 +4884,9 @@ class StudentFeesData extends DataClass implements Insertable<StudentFeesData> {
   final int id;
   final int studentId;
   final int academicYearId;
+  final int yearClassId;
   final int feeTypeId;
-  final String? month;
+  final int? month;
   final double totalAmount;
   final double paidAmount;
   final int? installmentCount;
@@ -4861,6 +4896,7 @@ class StudentFeesData extends DataClass implements Insertable<StudentFeesData> {
     required this.id,
     required this.studentId,
     required this.academicYearId,
+    required this.yearClassId,
     required this.feeTypeId,
     this.month,
     required this.totalAmount,
@@ -4875,9 +4911,10 @@ class StudentFeesData extends DataClass implements Insertable<StudentFeesData> {
     map['id'] = Variable<int>(id);
     map['student_id'] = Variable<int>(studentId);
     map['academic_year_id'] = Variable<int>(academicYearId);
+    map['year_class_id'] = Variable<int>(yearClassId);
     map['fee_type_id'] = Variable<int>(feeTypeId);
     if (!nullToAbsent || month != null) {
-      map['month'] = Variable<String>(month);
+      map['month'] = Variable<int>(month);
     }
     map['total_amount'] = Variable<double>(totalAmount);
     map['paid_amount'] = Variable<double>(paidAmount);
@@ -4896,6 +4933,7 @@ class StudentFeesData extends DataClass implements Insertable<StudentFeesData> {
       id: Value(id),
       studentId: Value(studentId),
       academicYearId: Value(academicYearId),
+      yearClassId: Value(yearClassId),
       feeTypeId: Value(feeTypeId),
       month: month == null && nullToAbsent
           ? const Value.absent()
@@ -4921,8 +4959,9 @@ class StudentFeesData extends DataClass implements Insertable<StudentFeesData> {
       id: serializer.fromJson<int>(json['id']),
       studentId: serializer.fromJson<int>(json['studentId']),
       academicYearId: serializer.fromJson<int>(json['academicYearId']),
+      yearClassId: serializer.fromJson<int>(json['yearClassId']),
       feeTypeId: serializer.fromJson<int>(json['feeTypeId']),
-      month: serializer.fromJson<String?>(json['month']),
+      month: serializer.fromJson<int?>(json['month']),
       totalAmount: serializer.fromJson<double>(json['totalAmount']),
       paidAmount: serializer.fromJson<double>(json['paidAmount']),
       installmentCount: serializer.fromJson<int?>(json['installmentCount']),
@@ -4939,8 +4978,9 @@ class StudentFeesData extends DataClass implements Insertable<StudentFeesData> {
       'id': serializer.toJson<int>(id),
       'studentId': serializer.toJson<int>(studentId),
       'academicYearId': serializer.toJson<int>(academicYearId),
+      'yearClassId': serializer.toJson<int>(yearClassId),
       'feeTypeId': serializer.toJson<int>(feeTypeId),
-      'month': serializer.toJson<String?>(month),
+      'month': serializer.toJson<int?>(month),
       'totalAmount': serializer.toJson<double>(totalAmount),
       'paidAmount': serializer.toJson<double>(paidAmount),
       'installmentCount': serializer.toJson<int?>(installmentCount),
@@ -4953,8 +4993,9 @@ class StudentFeesData extends DataClass implements Insertable<StudentFeesData> {
     int? id,
     int? studentId,
     int? academicYearId,
+    int? yearClassId,
     int? feeTypeId,
-    Value<String?> month = const Value.absent(),
+    Value<int?> month = const Value.absent(),
     double? totalAmount,
     double? paidAmount,
     Value<int?> installmentCount = const Value.absent(),
@@ -4964,6 +5005,7 @@ class StudentFeesData extends DataClass implements Insertable<StudentFeesData> {
     id: id ?? this.id,
     studentId: studentId ?? this.studentId,
     academicYearId: academicYearId ?? this.academicYearId,
+    yearClassId: yearClassId ?? this.yearClassId,
     feeTypeId: feeTypeId ?? this.feeTypeId,
     month: month.present ? month.value : this.month,
     totalAmount: totalAmount ?? this.totalAmount,
@@ -4983,6 +5025,9 @@ class StudentFeesData extends DataClass implements Insertable<StudentFeesData> {
       academicYearId: data.academicYearId.present
           ? data.academicYearId.value
           : this.academicYearId,
+      yearClassId: data.yearClassId.present
+          ? data.yearClassId.value
+          : this.yearClassId,
       feeTypeId: data.feeTypeId.present ? data.feeTypeId.value : this.feeTypeId,
       month: data.month.present ? data.month.value : this.month,
       totalAmount: data.totalAmount.present
@@ -5007,6 +5052,7 @@ class StudentFeesData extends DataClass implements Insertable<StudentFeesData> {
           ..write('id: $id, ')
           ..write('studentId: $studentId, ')
           ..write('academicYearId: $academicYearId, ')
+          ..write('yearClassId: $yearClassId, ')
           ..write('feeTypeId: $feeTypeId, ')
           ..write('month: $month, ')
           ..write('totalAmount: $totalAmount, ')
@@ -5023,6 +5069,7 @@ class StudentFeesData extends DataClass implements Insertable<StudentFeesData> {
     id,
     studentId,
     academicYearId,
+    yearClassId,
     feeTypeId,
     month,
     totalAmount,
@@ -5038,6 +5085,7 @@ class StudentFeesData extends DataClass implements Insertable<StudentFeesData> {
           other.id == this.id &&
           other.studentId == this.studentId &&
           other.academicYearId == this.academicYearId &&
+          other.yearClassId == this.yearClassId &&
           other.feeTypeId == this.feeTypeId &&
           other.month == this.month &&
           other.totalAmount == this.totalAmount &&
@@ -5051,8 +5099,9 @@ class StudentFeesCompanion extends UpdateCompanion<StudentFeesData> {
   final Value<int> id;
   final Value<int> studentId;
   final Value<int> academicYearId;
+  final Value<int> yearClassId;
   final Value<int> feeTypeId;
-  final Value<String?> month;
+  final Value<int?> month;
   final Value<double> totalAmount;
   final Value<double> paidAmount;
   final Value<int?> installmentCount;
@@ -5062,6 +5111,7 @@ class StudentFeesCompanion extends UpdateCompanion<StudentFeesData> {
     this.id = const Value.absent(),
     this.studentId = const Value.absent(),
     this.academicYearId = const Value.absent(),
+    this.yearClassId = const Value.absent(),
     this.feeTypeId = const Value.absent(),
     this.month = const Value.absent(),
     this.totalAmount = const Value.absent(),
@@ -5074,6 +5124,7 @@ class StudentFeesCompanion extends UpdateCompanion<StudentFeesData> {
     this.id = const Value.absent(),
     required int studentId,
     required int academicYearId,
+    required int yearClassId,
     required int feeTypeId,
     this.month = const Value.absent(),
     required double totalAmount,
@@ -5083,14 +5134,16 @@ class StudentFeesCompanion extends UpdateCompanion<StudentFeesData> {
     this.createdAt = const Value.absent(),
   }) : studentId = Value(studentId),
        academicYearId = Value(academicYearId),
+       yearClassId = Value(yearClassId),
        feeTypeId = Value(feeTypeId),
        totalAmount = Value(totalAmount);
   static Insertable<StudentFeesData> custom({
     Expression<int>? id,
     Expression<int>? studentId,
     Expression<int>? academicYearId,
+    Expression<int>? yearClassId,
     Expression<int>? feeTypeId,
-    Expression<String>? month,
+    Expression<int>? month,
     Expression<double>? totalAmount,
     Expression<double>? paidAmount,
     Expression<int>? installmentCount,
@@ -5101,6 +5154,7 @@ class StudentFeesCompanion extends UpdateCompanion<StudentFeesData> {
       if (id != null) 'id': id,
       if (studentId != null) 'student_id': studentId,
       if (academicYearId != null) 'academic_year_id': academicYearId,
+      if (yearClassId != null) 'year_class_id': yearClassId,
       if (feeTypeId != null) 'fee_type_id': feeTypeId,
       if (month != null) 'month': month,
       if (totalAmount != null) 'total_amount': totalAmount,
@@ -5115,8 +5169,9 @@ class StudentFeesCompanion extends UpdateCompanion<StudentFeesData> {
     Value<int>? id,
     Value<int>? studentId,
     Value<int>? academicYearId,
+    Value<int>? yearClassId,
     Value<int>? feeTypeId,
-    Value<String?>? month,
+    Value<int?>? month,
     Value<double>? totalAmount,
     Value<double>? paidAmount,
     Value<int?>? installmentCount,
@@ -5127,6 +5182,7 @@ class StudentFeesCompanion extends UpdateCompanion<StudentFeesData> {
       id: id ?? this.id,
       studentId: studentId ?? this.studentId,
       academicYearId: academicYearId ?? this.academicYearId,
+      yearClassId: yearClassId ?? this.yearClassId,
       feeTypeId: feeTypeId ?? this.feeTypeId,
       month: month ?? this.month,
       totalAmount: totalAmount ?? this.totalAmount,
@@ -5149,11 +5205,14 @@ class StudentFeesCompanion extends UpdateCompanion<StudentFeesData> {
     if (academicYearId.present) {
       map['academic_year_id'] = Variable<int>(academicYearId.value);
     }
+    if (yearClassId.present) {
+      map['year_class_id'] = Variable<int>(yearClassId.value);
+    }
     if (feeTypeId.present) {
       map['fee_type_id'] = Variable<int>(feeTypeId.value);
     }
     if (month.present) {
-      map['month'] = Variable<String>(month.value);
+      map['month'] = Variable<int>(month.value);
     }
     if (totalAmount.present) {
       map['total_amount'] = Variable<double>(totalAmount.value);
@@ -5179,6 +5238,7 @@ class StudentFeesCompanion extends UpdateCompanion<StudentFeesData> {
           ..write('id: $id, ')
           ..write('studentId: $studentId, ')
           ..write('academicYearId: $academicYearId, ')
+          ..write('yearClassId: $yearClassId, ')
           ..write('feeTypeId: $feeTypeId, ')
           ..write('month: $month, ')
           ..write('totalAmount: $totalAmount, ')
@@ -6543,11 +6603,11 @@ class $SalaryRecordsTable extends SalaryRecords
   );
   static const VerificationMeta _monthMeta = const VerificationMeta('month');
   @override
-  late final GeneratedColumn<String> month = GeneratedColumn<String>(
+  late final GeneratedColumn<int> month = GeneratedColumn<int>(
     'month',
     aliasedName,
     false,
-    type: DriftSqlType.string,
+    type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
   static const VerificationMeta _totalSalaryMeta = const VerificationMeta(
@@ -6635,6 +6695,10 @@ class $SalaryRecordsTable extends SalaryRecords
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {staffId, month},
+  ];
+  @override
   SalaryRecordsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return SalaryRecordsData(
@@ -6647,7 +6711,7 @@ class $SalaryRecordsTable extends SalaryRecords
         data['${effectivePrefix}staff_id'],
       )!,
       month: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
+        DriftSqlType.int,
         data['${effectivePrefix}month'],
       )!,
       totalSalary: attachedDatabase.typeMapping.read(
@@ -6671,7 +6735,7 @@ class SalaryRecordsData extends DataClass
     implements Insertable<SalaryRecordsData> {
   final int id;
   final int staffId;
-  final String month;
+  final int month;
   final double totalSalary;
   final double paidAmount;
   const SalaryRecordsData({
@@ -6686,7 +6750,7 @@ class SalaryRecordsData extends DataClass
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
     map['staff_id'] = Variable<int>(staffId);
-    map['month'] = Variable<String>(month);
+    map['month'] = Variable<int>(month);
     map['total_salary'] = Variable<double>(totalSalary);
     map['paid_amount'] = Variable<double>(paidAmount);
     return map;
@@ -6710,7 +6774,7 @@ class SalaryRecordsData extends DataClass
     return SalaryRecordsData(
       id: serializer.fromJson<int>(json['id']),
       staffId: serializer.fromJson<int>(json['staffId']),
-      month: serializer.fromJson<String>(json['month']),
+      month: serializer.fromJson<int>(json['month']),
       totalSalary: serializer.fromJson<double>(json['totalSalary']),
       paidAmount: serializer.fromJson<double>(json['paidAmount']),
     );
@@ -6721,7 +6785,7 @@ class SalaryRecordsData extends DataClass
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
       'staffId': serializer.toJson<int>(staffId),
-      'month': serializer.toJson<String>(month),
+      'month': serializer.toJson<int>(month),
       'totalSalary': serializer.toJson<double>(totalSalary),
       'paidAmount': serializer.toJson<double>(paidAmount),
     };
@@ -6730,7 +6794,7 @@ class SalaryRecordsData extends DataClass
   SalaryRecordsData copyWith({
     int? id,
     int? staffId,
-    String? month,
+    int? month,
     double? totalSalary,
     double? paidAmount,
   }) => SalaryRecordsData(
@@ -6782,7 +6846,7 @@ class SalaryRecordsData extends DataClass
 class SalaryRecordsCompanion extends UpdateCompanion<SalaryRecordsData> {
   final Value<int> id;
   final Value<int> staffId;
-  final Value<String> month;
+  final Value<int> month;
   final Value<double> totalSalary;
   final Value<double> paidAmount;
   const SalaryRecordsCompanion({
@@ -6795,7 +6859,7 @@ class SalaryRecordsCompanion extends UpdateCompanion<SalaryRecordsData> {
   SalaryRecordsCompanion.insert({
     this.id = const Value.absent(),
     required int staffId,
-    required String month,
+    required int month,
     required double totalSalary,
     this.paidAmount = const Value.absent(),
   }) : staffId = Value(staffId),
@@ -6804,7 +6868,7 @@ class SalaryRecordsCompanion extends UpdateCompanion<SalaryRecordsData> {
   static Insertable<SalaryRecordsData> custom({
     Expression<int>? id,
     Expression<int>? staffId,
-    Expression<String>? month,
+    Expression<int>? month,
     Expression<double>? totalSalary,
     Expression<double>? paidAmount,
   }) {
@@ -6820,7 +6884,7 @@ class SalaryRecordsCompanion extends UpdateCompanion<SalaryRecordsData> {
   SalaryRecordsCompanion copyWith({
     Value<int>? id,
     Value<int>? staffId,
-    Value<String>? month,
+    Value<int>? month,
     Value<double>? totalSalary,
     Value<double>? paidAmount,
   }) {
@@ -6843,7 +6907,7 @@ class SalaryRecordsCompanion extends UpdateCompanion<SalaryRecordsData> {
       map['staff_id'] = Variable<int>(staffId.value);
     }
     if (month.present) {
-      map['month'] = Variable<String>(month.value);
+      map['month'] = Variable<int>(month.value);
     }
     if (totalSalary.present) {
       map['total_salary'] = Variable<double>(totalSalary.value);
@@ -9107,6 +9171,27 @@ final class $$YearClassesTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$StudentFeesTable, List<StudentFeesData>>
+  _studentFeesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.studentFees,
+    aliasName: $_aliasNameGenerator(
+      db.yearClasses.id,
+      db.studentFees.yearClassId,
+    ),
+  );
+
+  $$StudentFeesTableProcessedTableManager get studentFeesRefs {
+    final manager = $$StudentFeesTableTableManager(
+      $_db,
+      $_db.studentFees,
+    ).filter((f) => f.yearClassId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_studentFeesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$YearClassesTableFilterComposer
@@ -9265,6 +9350,31 @@ class $$YearClassesTableFilterComposer
           }) => $$FeeStructuresTableFilterComposer(
             $db: $db,
             $table: $db.feeStructures,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> studentFeesRefs(
+    Expression<bool> Function($$StudentFeesTableFilterComposer f) f,
+  ) {
+    final $$StudentFeesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.studentFees,
+      getReferencedColumn: (t) => t.yearClassId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StudentFeesTableFilterComposer(
+            $db: $db,
+            $table: $db.studentFees,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -9503,6 +9613,31 @@ class $$YearClassesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> studentFeesRefs<T extends Object>(
+    Expression<T> Function($$StudentFeesTableAnnotationComposer a) f,
+  ) {
+    final $$StudentFeesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.studentFees,
+      getReferencedColumn: (t) => t.yearClassId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StudentFeesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.studentFees,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$YearClassesTableTableManager
@@ -9525,6 +9660,7 @@ class $$YearClassesTableTableManager
             bool yearClassSubjectsRefs,
             bool studentEnrollmentsRefs,
             bool feeStructuresRefs,
+            bool studentFeesRefs,
           })
         > {
   $$YearClassesTableTableManager(_$AppDatabase db, $YearClassesTable table)
@@ -9578,6 +9714,7 @@ class $$YearClassesTableTableManager
                 yearClassSubjectsRefs = false,
                 studentEnrollmentsRefs = false,
                 feeStructuresRefs = false,
+                studentFeesRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -9586,6 +9723,7 @@ class $$YearClassesTableTableManager
                     if (yearClassSubjectsRefs) db.yearClassSubjects,
                     if (studentEnrollmentsRefs) db.studentEnrollments,
                     if (feeStructuresRefs) db.feeStructures,
+                    if (studentFeesRefs) db.studentFees,
                   ],
                   addJoins:
                       <
@@ -9722,6 +9860,27 @@ class $$YearClassesTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (studentFeesRefs)
+                        await $_getPrefetchedData<
+                          YearClassData,
+                          $YearClassesTable,
+                          StudentFeesData
+                        >(
+                          currentTable: table,
+                          referencedTable: $$YearClassesTableReferences
+                              ._studentFeesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$YearClassesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).studentFeesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.yearClassId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -9749,6 +9908,7 @@ typedef $$YearClassesTableProcessedTableManager =
         bool yearClassSubjectsRefs,
         bool studentEnrollmentsRefs,
         bool feeStructuresRefs,
+        bool studentFeesRefs,
       })
     >;
 typedef $$SectionsTableCreateCompanionBuilder =
@@ -12166,7 +12326,7 @@ typedef $$FeeStructuresTableCreateCompanionBuilder =
       required int feeTypeId,
       required double amount,
       Value<bool> isMonthly,
-      Value<int?> months,
+      Value<int?> month,
     });
 typedef $$FeeStructuresTableUpdateCompanionBuilder =
     FeeStructuresCompanion Function({
@@ -12176,7 +12336,7 @@ typedef $$FeeStructuresTableUpdateCompanionBuilder =
       Value<int> feeTypeId,
       Value<double> amount,
       Value<bool> isMonthly,
-      Value<int?> months,
+      Value<int?> month,
     });
 
 final class $$FeeStructuresTableReferences
@@ -12273,8 +12433,8 @@ class $$FeeStructuresTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<int> get months => $composableBuilder(
-    column: $table.months,
+  ColumnFilters<int> get month => $composableBuilder(
+    column: $table.month,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -12372,8 +12532,8 @@ class $$FeeStructuresTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<int> get months => $composableBuilder(
-    column: $table.months,
+  ColumnOrderings<int> get month => $composableBuilder(
+    column: $table.month,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -12465,8 +12625,8 @@ class $$FeeStructuresTableAnnotationComposer
   GeneratedColumn<bool> get isMonthly =>
       $composableBuilder(column: $table.isMonthly, builder: (column) => column);
 
-  GeneratedColumn<int> get months =>
-      $composableBuilder(column: $table.months, builder: (column) => column);
+  GeneratedColumn<int> get month =>
+      $composableBuilder(column: $table.month, builder: (column) => column);
 
   $$AcademicYearsTableAnnotationComposer get academicYearId {
     final $$AcademicYearsTableAnnotationComposer composer = $composerBuilder(
@@ -12576,7 +12736,7 @@ class $$FeeStructuresTableTableManager
                 Value<int> feeTypeId = const Value.absent(),
                 Value<double> amount = const Value.absent(),
                 Value<bool> isMonthly = const Value.absent(),
-                Value<int?> months = const Value.absent(),
+                Value<int?> month = const Value.absent(),
               }) => FeeStructuresCompanion(
                 id: id,
                 academicYearId: academicYearId,
@@ -12584,7 +12744,7 @@ class $$FeeStructuresTableTableManager
                 feeTypeId: feeTypeId,
                 amount: amount,
                 isMonthly: isMonthly,
-                months: months,
+                month: month,
               ),
           createCompanionCallback:
               ({
@@ -12594,7 +12754,7 @@ class $$FeeStructuresTableTableManager
                 required int feeTypeId,
                 required double amount,
                 Value<bool> isMonthly = const Value.absent(),
-                Value<int?> months = const Value.absent(),
+                Value<int?> month = const Value.absent(),
               }) => FeeStructuresCompanion.insert(
                 id: id,
                 academicYearId: academicYearId,
@@ -12602,7 +12762,7 @@ class $$FeeStructuresTableTableManager
                 feeTypeId: feeTypeId,
                 amount: amount,
                 isMonthly: isMonthly,
-                months: months,
+                month: month,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -12717,8 +12877,9 @@ typedef $$StudentFeesTableCreateCompanionBuilder =
       Value<int> id,
       required int studentId,
       required int academicYearId,
+      required int yearClassId,
       required int feeTypeId,
-      Value<String?> month,
+      Value<int?> month,
       required double totalAmount,
       Value<double> paidAmount,
       Value<int?> installmentCount,
@@ -12730,8 +12891,9 @@ typedef $$StudentFeesTableUpdateCompanionBuilder =
       Value<int> id,
       Value<int> studentId,
       Value<int> academicYearId,
+      Value<int> yearClassId,
       Value<int> feeTypeId,
-      Value<String?> month,
+      Value<int?> month,
       Value<double> totalAmount,
       Value<double> paidAmount,
       Value<int?> installmentCount,
@@ -12778,6 +12940,25 @@ final class $$StudentFeesTableReferences
       $_db.academicYears,
     ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_academicYearIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $YearClassesTable _yearClassIdTable(_$AppDatabase db) =>
+      db.yearClasses.createAlias(
+        $_aliasNameGenerator(db.studentFees.yearClassId, db.yearClasses.id),
+      );
+
+  $$YearClassesTableProcessedTableManager get yearClassId {
+    final $_column = $_itemColumn<int>('year_class_id')!;
+
+    final manager = $$YearClassesTableTableManager(
+      $_db,
+      $_db.yearClasses,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_yearClassIdTable($_db));
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
@@ -12841,7 +13022,7 @@ class $$StudentFeesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get month => $composableBuilder(
+  ColumnFilters<int> get month => $composableBuilder(
     column: $table.month,
     builder: (column) => ColumnFilters(column),
   );
@@ -12917,6 +13098,29 @@ class $$StudentFeesTableFilterComposer
     return composer;
   }
 
+  $$YearClassesTableFilterComposer get yearClassId {
+    final $$YearClassesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.yearClassId,
+      referencedTable: $db.yearClasses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$YearClassesTableFilterComposer(
+            $db: $db,
+            $table: $db.yearClasses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
   $$FeeTypesTableFilterComposer get feeTypeId {
     final $$FeeTypesTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -12980,7 +13184,7 @@ class $$StudentFeesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get month => $composableBuilder(
+  ColumnOrderings<int> get month => $composableBuilder(
     column: $table.month,
     builder: (column) => ColumnOrderings(column),
   );
@@ -13056,6 +13260,29 @@ class $$StudentFeesTableOrderingComposer
     return composer;
   }
 
+  $$YearClassesTableOrderingComposer get yearClassId {
+    final $$YearClassesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.yearClassId,
+      referencedTable: $db.yearClasses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$YearClassesTableOrderingComposer(
+            $db: $db,
+            $table: $db.yearClasses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
   $$FeeTypesTableOrderingComposer get feeTypeId {
     final $$FeeTypesTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -13092,7 +13319,7 @@ class $$StudentFeesTableAnnotationComposer
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get month =>
+  GeneratedColumn<int> get month =>
       $composableBuilder(column: $table.month, builder: (column) => column);
 
   GeneratedColumn<double> get totalAmount => $composableBuilder(
@@ -13155,6 +13382,29 @@ class $$StudentFeesTableAnnotationComposer
           }) => $$AcademicYearsTableAnnotationComposer(
             $db: $db,
             $table: $db.academicYears,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$YearClassesTableAnnotationComposer get yearClassId {
+    final $$YearClassesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.yearClassId,
+      referencedTable: $db.yearClasses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$YearClassesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.yearClasses,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -13229,6 +13479,7 @@ class $$StudentFeesTableTableManager
           PrefetchHooks Function({
             bool studentId,
             bool academicYearId,
+            bool yearClassId,
             bool feeTypeId,
             bool feeTransactionsRefs,
           })
@@ -13249,8 +13500,9 @@ class $$StudentFeesTableTableManager
                 Value<int> id = const Value.absent(),
                 Value<int> studentId = const Value.absent(),
                 Value<int> academicYearId = const Value.absent(),
+                Value<int> yearClassId = const Value.absent(),
                 Value<int> feeTypeId = const Value.absent(),
-                Value<String?> month = const Value.absent(),
+                Value<int?> month = const Value.absent(),
                 Value<double> totalAmount = const Value.absent(),
                 Value<double> paidAmount = const Value.absent(),
                 Value<int?> installmentCount = const Value.absent(),
@@ -13260,6 +13512,7 @@ class $$StudentFeesTableTableManager
                 id: id,
                 studentId: studentId,
                 academicYearId: academicYearId,
+                yearClassId: yearClassId,
                 feeTypeId: feeTypeId,
                 month: month,
                 totalAmount: totalAmount,
@@ -13273,8 +13526,9 @@ class $$StudentFeesTableTableManager
                 Value<int> id = const Value.absent(),
                 required int studentId,
                 required int academicYearId,
+                required int yearClassId,
                 required int feeTypeId,
-                Value<String?> month = const Value.absent(),
+                Value<int?> month = const Value.absent(),
                 required double totalAmount,
                 Value<double> paidAmount = const Value.absent(),
                 Value<int?> installmentCount = const Value.absent(),
@@ -13284,6 +13538,7 @@ class $$StudentFeesTableTableManager
                 id: id,
                 studentId: studentId,
                 academicYearId: academicYearId,
+                yearClassId: yearClassId,
                 feeTypeId: feeTypeId,
                 month: month,
                 totalAmount: totalAmount,
@@ -13304,6 +13559,7 @@ class $$StudentFeesTableTableManager
               ({
                 studentId = false,
                 academicYearId = false,
+                yearClassId = false,
                 feeTypeId = false,
                 feeTransactionsRefs = false,
               }) {
@@ -13354,6 +13610,21 @@ class $$StudentFeesTableTableManager
                                     referencedColumn:
                                         $$StudentFeesTableReferences
                                             ._academicYearIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (yearClassId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.yearClassId,
+                                    referencedTable:
+                                        $$StudentFeesTableReferences
+                                            ._yearClassIdTable(db),
+                                    referencedColumn:
+                                        $$StudentFeesTableReferences
+                                            ._yearClassIdTable(db)
                                             .id,
                                   )
                                   as T;
@@ -13422,6 +13693,7 @@ typedef $$StudentFeesTableProcessedTableManager =
       PrefetchHooks Function({
         bool studentId,
         bool academicYearId,
+        bool yearClassId,
         bool feeTypeId,
         bool feeTransactionsRefs,
       })
@@ -14755,7 +15027,7 @@ typedef $$SalaryRecordsTableCreateCompanionBuilder =
     SalaryRecordsCompanion Function({
       Value<int> id,
       required int staffId,
-      required String month,
+      required int month,
       required double totalSalary,
       Value<double> paidAmount,
     });
@@ -14763,7 +15035,7 @@ typedef $$SalaryRecordsTableUpdateCompanionBuilder =
     SalaryRecordsCompanion Function({
       Value<int> id,
       Value<int> staffId,
-      Value<String> month,
+      Value<int> month,
       Value<double> totalSalary,
       Value<double> paidAmount,
     });
@@ -14831,7 +15103,7 @@ class $$SalaryRecordsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get month => $composableBuilder(
+  ColumnFilters<int> get month => $composableBuilder(
     column: $table.month,
     builder: (column) => ColumnFilters(column),
   );
@@ -14909,7 +15181,7 @@ class $$SalaryRecordsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get month => $composableBuilder(
+  ColumnOrderings<int> get month => $composableBuilder(
     column: $table.month,
     builder: (column) => ColumnOrderings(column),
   );
@@ -14960,7 +15232,7 @@ class $$SalaryRecordsTableAnnotationComposer
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get month =>
+  GeneratedColumn<int> get month =>
       $composableBuilder(column: $table.month, builder: (column) => column);
 
   GeneratedColumn<double> get totalSalary => $composableBuilder(
@@ -15052,7 +15324,7 @@ class $$SalaryRecordsTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 Value<int> staffId = const Value.absent(),
-                Value<String> month = const Value.absent(),
+                Value<int> month = const Value.absent(),
                 Value<double> totalSalary = const Value.absent(),
                 Value<double> paidAmount = const Value.absent(),
               }) => SalaryRecordsCompanion(
@@ -15066,7 +15338,7 @@ class $$SalaryRecordsTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 required int staffId,
-                required String month,
+                required int month,
                 required double totalSalary,
                 Value<double> paidAmount = const Value.absent(),
               }) => SalaryRecordsCompanion.insert(

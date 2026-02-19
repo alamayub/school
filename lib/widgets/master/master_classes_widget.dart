@@ -16,7 +16,7 @@ class MasterClassesWidget extends HookConsumerWidget {
     final repo = ref.read(masterRepositoryProvider);
     return Scaffold(
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: DataViewWidget(
           provider: masterClassesProvider,
           dataBuilder: (classes) {

@@ -15,7 +15,7 @@ class AcademicYearWidget extends StatelessWidget {
 
     return Scaffold(
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: DataViewWidget(
           provider: academicYearsProvider,
           dataBuilder: (years) {

@@ -163,7 +163,7 @@ class FeeStructures extends Table {
   IntColumn get feeTypeId => integer().references(FeeTypes, #id)();
   RealColumn get amount => real()();
   BoolColumn get isMonthly => boolean().withDefault(const Constant(false))();
-  IntColumn get months => integer().nullable()();
+  IntColumn get month => integer().nullable()(); // 1-12
 }
 
 @DataClassName('StudentFeesData')
@@ -171,13 +171,18 @@ class StudentFees extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get studentId => integer().references(Students, #id)();
   IntColumn get academicYearId => integer().references(AcademicYears, #id)();
+  IntColumn get yearClassId => integer().references(YearClasses, #id)();
   IntColumn get feeTypeId => integer().references(FeeTypes, #id)();
-  TextColumn get month => text().nullable()();
+  IntColumn get month => integer().nullable()(); // 1-12
   RealColumn get totalAmount => real()();
   RealColumn get paidAmount => real().withDefault(const Constant(0))();
   IntColumn get installmentCount => integer().nullable()();
   RealColumn get installmentAmount => real().nullable()();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {studentId, academicYearId, feeTypeId, month},
+  ];
 }
 
 @DataClassName('ReceiptsData')
@@ -221,9 +226,13 @@ class Staffs extends Table {
 class SalaryRecords extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get staffId => integer().references(Staffs, #id)();
-  TextColumn get month => text()();
+  IntColumn get month => integer()(); // 1-12
   RealColumn get totalSalary => real()();
   RealColumn get paidAmount => real().withDefault(const Constant(0))();
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {staffId, month},
+  ];
 }
 
 @DataClassName('SalaryPaymentsData')
