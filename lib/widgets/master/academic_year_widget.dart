@@ -14,44 +14,96 @@ class AcademicYearWidget extends StatelessWidget {
     final format = DateFormat('dd/MM/yyyy');
 
     return Scaffold(
-      body: DataViewWidget(
-        provider: academicYearsProvider,
-        dataBuilder: (years) {
-          if (years.isEmpty) {
-            return const Center(child: Text("No academic years found"));
-          }
-          return ListView.builder(
-            shrinkWrap: true,
-            itemCount: years.length,
-            padding: const EdgeInsets.all(16),
-            itemBuilder: (_, index) {
-              final year = years[index];
-              final startDate = format.format(year.startDate);
-              final endDate = format.format(year.endDate);
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: DataViewWidget(
+          provider: academicYearsProvider,
+          dataBuilder: (years) {
+            if (years.isEmpty) {
+              return const Center(child: Text("No academic years found"));
+            }
 
-              return ListTile(
-                dense: true,
-                selected: year.isActive,
-                leading: CircleAvatar(
-                  radius: 18,
-                  backgroundColor: year.isActive ? Colors.green : Colors.red,
-                  child: Text('${index + 1}'),
-                ),
+            return Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: years
+                  .map(
+                    (e) => Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(6),
+                        boxShadow: context.softShadow,
+                      ),
+                      padding: const EdgeInsets.all(12),
+                      child: Row(
+                        spacing: 6,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Column(
+                            spacing: 3,
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                e.name,
+                                style: context.text.bodySmall?.copyWith(
+                                  height: 1,
+                                  fontSize: 13,
+                                ),
+                              ),
 
-                title: Text(year.name),
-                subtitle: Text("$startDate - $endDate"),
-                // trailing: context.popupMenuButton(
-                //   items: {
-                //     0: "Edit",
-                //     1: year.isActive ? "Deactivate" : "Activate",
-                //     2: "Delete",
-                //   },
-                //   onSelected: (val) {},
-                // ),
-              );
-            },
-          );
-        },
+                              Text(
+                                '${format.format(e.startDate)} - ${format.format(e.endDate)}',
+                                style: context.text.labelSmall?.copyWith(
+                                  height: 1,
+                                  fontSize: 10,
+                                ),
+                              ),
+                            ],
+                          ),
+                          context.popupMenuButton(
+                            items: {
+                              0: e.isActive ? "Deactivate" : "Activate",
+                              1: "Delete",
+                            },
+                            onSelected: (x) async {
+                              // switch (x) {
+                              //   case 0:
+                              //     await repo.changeStatusMasterClass(e.id);
+                              //     context.showSnackbar("Class status changed.");
+                              //     break;
+                              //   case 1:
+                              //     final used = await repo.isClassUsed(e.id);
+                              //     if (used) {
+                              //       context.showSnackbar(
+                              //         "Cannot delete. Class already used.",
+                              //         type: -1,
+                              //       );
+                              //       return;
+                              //     }
+                              //     final res = await context.showGenericDialog(
+                              //       title: "Delete Class",
+                              //       content:
+                              //           "Are you sure you want to delete this class?",
+                              //     );
+                              //     if (res == true) {
+                              //       await repo.deleteMasterClass(e.id);
+                              //       context.showSnackbar(
+                              //         "Class deleted successfully.",
+                              //       );
+                              //     }
+                              //   default:
+                              // }
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                  .toList(),
+            );
+          },
+        ),
       ),
       floatingActionButton: context.fabTo(
         () => context.showAppBottomSheet(const AddUpdateAcademicYear()),

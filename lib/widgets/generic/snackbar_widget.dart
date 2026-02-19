@@ -55,17 +55,15 @@ class SnackbarWidget extends HookWidget {
     );
 
     final scaleX = useMemoized(
-      () => CurvedAnimation(
-        parent: controller,
-        curve: Curves.easeOutBack,
-      ),
+      () => CurvedAnimation(parent: controller, curve: Curves.easeOutBack),
       [controller],
     );
 
     final opacity = useMemoized(
-      () => Tween<double>(begin: 0, end: 1).animate(
-        CurvedAnimation(parent: controller, curve: Curves.easeIn),
-      ),
+      () => Tween<double>(
+        begin: 0,
+        end: 1,
+      ).animate(CurvedAnimation(parent: controller, curve: Curves.easeIn)),
       [controller],
     );
 
@@ -105,14 +103,7 @@ class SnackbarWidget extends HookWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(30),
-                  boxShadow: [
-                    BoxShadow(
-                      blurRadius: 15,
-                      spreadRadius: 5,
-                      offset: Offset(0, 4),
-                      color: Colors.black.withAlpha(0.15.toAlpha),
-                    ),
-                  ],
+                  boxShadow: context.mediumShadow,
                 ),
                 child: Container(
                   padding: const EdgeInsets.symmetric(

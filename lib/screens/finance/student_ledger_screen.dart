@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:school/widgets/inputs/dataview_widget.dart';
 
 import '../../providers/finance_provider.dart';
 import '../../widgets/finance/payment_dialog.dart';
@@ -11,12 +12,10 @@ class StudentLedgerScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final ledgerAsync = ref.watch(studentLedgerProvider(studentId));
-
     return Scaffold(
-      appBar: AppBar(title: const Text("Ledger")),
-      body: ledgerAsync.when(
-        data: (fees) => ListView.builder(
+      body: DataViewWidget(
+        provider: studentLedgerProvider(studentId),
+        dataBuilder: (fees) => ListView.builder(
           itemCount: fees.length,
           itemBuilder: (_, i) {
             final fee = fees[i];
@@ -41,8 +40,6 @@ class StudentLedgerScreen extends ConsumerWidget {
             );
           },
         ),
-        loading: () => const CircularProgressIndicator(),
-        error: (_, __) => const Text("Error"),
       ),
     );
   }

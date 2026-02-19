@@ -240,6 +240,46 @@ extension ScreenTypeExtension on BuildContext {
       return false;
     }
   }
+
+  // general container shadow
+  List<BoxShadow> get softShadow => [
+    BoxShadow(
+      color: isDark ? Colors.white10 : Colors.black12,
+      blurRadius: 6,
+      offset: const Offset(0, 2),
+    ),
+    BoxShadow(
+      color: isDark ? Colors.white10 : Colors.black12,
+      blurRadius: 12,
+      offset: const Offset(0, 6),
+    ),
+  ];
+
+  List<BoxShadow> get mediumShadow => [
+    BoxShadow(
+      color: isDark ? Colors.white12 : Colors.black26,
+      blurRadius: 8,
+      offset: const Offset(0, 4),
+    ),
+    BoxShadow(
+      color: isDark ? Colors.white10 : Colors.black12,
+      blurRadius: 16,
+      offset: const Offset(0, 8),
+    ),
+  ];
+
+  List<BoxShadow> get hardShadow => [
+    BoxShadow(
+      color: isDark ? Colors.white24 : Colors.black38,
+      blurRadius: 12,
+      offset: const Offset(0, 6),
+    ),
+    BoxShadow(
+      color: isDark ? Colors.white12 : Colors.black26,
+      blurRadius: 24,
+      offset: const Offset(0, 12),
+    ),
+  ];
 }
 
 extension OpacityToAlphaX on double {

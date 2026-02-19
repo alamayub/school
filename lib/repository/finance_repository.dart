@@ -220,6 +220,7 @@ class FinanceRepository {
     return (result.data["total"] ?? 0) as double;
   }
 
+  // get student ledger
   Stream<List<StudentLedgerModel>> watchStudentLedger(int studentId) {
     final query = db.select(db.studentFees).join([
       innerJoin(
